@@ -1,0 +1,1364 @@
+/* =========================================================================
+   ENCHANTED FAIRY BOOK — cover welcome + eight-page creation journey
+   ========================================================================= */
+
+/* ------------------------------------------------------------ cover welcome */
+
+.fairy-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 28px 18px;
+  overflow-y: auto;
+  background:
+    radial-gradient(900px 640px at 52% -6%, #3a1d66 0%, transparent 64%),
+    radial-gradient(720px 540px at 88% 104%, #4b1f52 0%, transparent 62%),
+    radial-gradient(620px 460px at 6% 82%, #14284d 0%, transparent 66%),
+    linear-gradient(180deg, rgba(8, 4, 20, 0.97), rgba(11, 6, 27, 0.99));
+}
+
+.fairy-gate::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.55;
+  background-image:
+    radial-gradient(1.6px 1.6px at 18% 22%, rgba(255, 246, 233, 0.85) 50%, transparent 51%),
+    radial-gradient(1.3px 1.3px at 72% 16%, rgba(245, 200, 107, 0.85) 50%, transparent 51%),
+    radial-gradient(1.9px 1.9px at 38% 74%, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 86% 68%, rgba(255, 158, 192, 0.75) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 8% 58%, rgba(143, 227, 200, 0.7) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 62% 44%, rgba(255, 246, 233, 0.55) 50%, transparent 51%);
+  background-size: 280px 280px, 340px 340px, 300px 300px, 360px 360px, 240px 240px, 320px 320px;
+}
+
+.fairy-gate__scene {
+  position: relative;
+  z-index: 1;
+  width: min(1140px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+
+.fairy-gate__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(22px, 3vw, 36px);
+  border-radius: 28px;
+  border: 1px solid rgba(245, 200, 107, 0.26);
+  background:
+    linear-gradient(165deg, rgba(255, 246, 233, 0.1), rgba(255, 255, 255, 0.02) 55%, rgba(140, 100, 255, 0.1));
+  box-shadow: 0 60px 130px -60px #000, inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  animation: gateRise 0.7s var(--ease) both;
+}
+
+.fairy-gate__panel::after {
+  content: '✦  ✦  ✦';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 11px;
+  font-size: 0.55rem;
+  letter-spacing: 0.42em;
+  color: rgba(245, 200, 107, 0.5);
+  text-align: center;
+  pointer-events: none;
+}
+
+.fairy-gate__panel--welcome::after {
+  content: none;
+}
+
+.fairy-gate__magi {
+  width: min(112px, 26vw);
+  margin-bottom: 6px;
+  filter: drop-shadow(0 22px 50px rgba(168, 130, 255, 0.45));
+}
+
+.fairy-gate__open {
+  white-space: normal;
+  text-align: center;
+}
+
+.fairy-gate__foot {
+  position: relative;
+  z-index: 1;
+}
+
+.fairy-cover {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 8px 10px 4px;
+  perspective: 1600px;
+  animation: gateRise 0.9s var(--ease) both;
+}
+
+.fairy-cover__aura {
+  position: absolute;
+  inset: -10% -8%;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(245, 200, 107, 0.3), rgba(139, 92, 246, 0.18) 46%, transparent 74%);
+  filter: blur(20px);
+  animation: coverAura 9s ease-in-out infinite;
+}
+
+.fairy-cover__book {
+  position: relative;
+  width: min(384px, 78vw);
+  aspect-ratio: 3 / 4;
+  padding: clamp(16px, 3vw, 28px);
+  border-radius: 12px 22px 22px 12px;
+  border: 1px solid rgba(245, 200, 107, 0.5);
+  background:
+    radial-gradient(120% 90% at 22% 6%, rgba(245, 200, 107, 0.16), transparent 55%),
+    radial-gradient(80% 70% at 88% 96%, rgba(139, 92, 246, 0.28), transparent 62%),
+    linear-gradient(155deg, #331944 0%, #1a0c2f 46%, #2f1638 100%);
+  box-shadow:
+    -20px 28px 64px -32px #000,
+    0 42px 96px -42px rgba(139, 92, 246, 0.75),
+    inset 0 0 70px rgba(0, 0, 0, 0.68),
+    inset 0 1px 0 rgba(255, 246, 233, 0.16);
+  transform: rotateY(-9deg) rotateX(2.5deg);
+  transform-style: preserve-3d;
+  animation: coverFloat 9s ease-in-out infinite;
+}
+
+.fairy-cover__book::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border-radius: 8px 16px 16px 8px;
+  border: 1px solid rgba(245, 200, 107, 0.32);
+  pointer-events: none;
+}
+
+.fairy-cover__pages {
+  position: absolute;
+  top: 7px;
+  bottom: -8px;
+  right: -9px;
+  width: 12px;
+  border-radius: 0 14px 14px 0;
+  background: repeating-linear-gradient(90deg, #e0d1ae 0 1px, #b7a37c 1px 2px);
+  opacity: 0.5;
+  box-shadow: 7px 9px 22px rgba(0, 0, 0, 0.55);
+}
+
+.fairy-cover__spine {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 17px;
+  border-radius: 12px 0 0 12px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.7), rgba(245, 200, 107, 0.26) 46%, rgba(0, 0, 0, 0.35));
+  box-shadow: inset -2px 0 5px rgba(0, 0, 0, 0.55);
+}
+
+.fairy-cover__plate {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 12px;
+  text-align: center;
+  border-radius: 8px;
+  border: 1px solid rgba(245, 200, 107, 0.55);
+  background: radial-gradient(closest-side at 50% 28%, rgba(245, 200, 107, 0.14), transparent 72%);
+  box-shadow: inset 0 0 0 4px rgba(245, 200, 107, 0.08), inset 0 0 46px rgba(0, 0, 0, 0.45);
+}
+
+.fairy-cover__plate::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 4px;
+  border: 1px solid rgba(245, 200, 107, 0.24);
+  pointer-events: none;
+}
+
+.fairy-cover__kicker {
+  margin: 0;
+  font-size: clamp(0.5rem, 0.85vw, 0.62rem);
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(245, 200, 107, 0.85);
+}
+
+.fairy-cover__title {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: clamp(1.85rem, 4.6vw, 3rem);
+  line-height: 1;
+  letter-spacing: 0.06em;
+  background: linear-gradient(115deg, #fff8e8 6%, var(--gold) 46%, #ffe3ae 66%, var(--gold) 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(245, 200, 107, 0.32));
+}
+
+.fairy-cover__tagline {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(0.8rem, 1.5vw, 1rem);
+  line-height: 1.35;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  max-width: 24ch;
+}
+
+.fairy-cover__star {
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--gold);
+  filter: drop-shadow(0 0 12px rgba(245, 200, 107, 0.85));
+  animation: sparkleTwinkle 3.6s ease-in-out infinite;
+}
+
+.fairy-cover__rule {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 72%;
+  color: rgba(245, 200, 107, 0.75);
+}
+
+.fairy-cover__rule::before,
+.fairy-cover__rule::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(245, 200, 107, 0.6), transparent);
+}
+
+.fairy-cover__rule i {
+  font-style: normal;
+  font-size: 0.85rem;
+}
+
+.fairy-cover__seal {
+  position: absolute;
+  bottom: 10px;
+  font-size: 0.85rem;
+  letter-spacing: 0.3em;
+  color: rgba(245, 200, 107, 0.6);
+}
+
+.fairy-cover__corner {
+  position: absolute;
+  z-index: 2;
+  font-size: 1.05rem;
+  line-height: 1;
+  color: rgba(245, 200, 107, 0.72);
+  text-shadow: 0 0 12px rgba(245, 200, 107, 0.4);
+  pointer-events: none;
+}
+
+.fairy-cover__corner--tl { top: 7px; left: 25px; transform: rotate(180deg); }
+.fairy-cover__corner--tr { top: 7px; right: 9px; }
+.fairy-cover__corner--bl { bottom: 7px; left: 25px; }
+.fairy-cover__corner--br { bottom: 7px; right: 9px; transform: rotate(180deg); }
+
+.fairy-cover__magi {
+  position: absolute;
+  right: -12px;
+  bottom: 18px;
+  width: min(124px, 28vw);
+  z-index: 3;
+  filter: drop-shadow(0 18px 40px rgba(168, 130, 255, 0.55));
+}
+
+.fairy-cover__note {
+  margin: 0;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.88rem;
+  color: rgba(245, 200, 107, 0.85);
+}
+
+.fairy-cover.is-lit .fairy-cover__aura {
+  background: radial-gradient(closest-side, rgba(255, 214, 128, 0.46), rgba(168, 130, 255, 0.24) 48%, transparent 76%);
+}
+
+.fairy-cover.is-lit .fairy-cover__book {
+  box-shadow:
+    -20px 28px 64px -32px #000,
+    0 42px 110px -34px rgba(245, 200, 107, 0.6),
+    inset 0 0 70px rgba(0, 0, 0, 0.64),
+    inset 0 1px 0 rgba(255, 246, 233, 0.2);
+}
+
+@keyframes coverFloat {
+  0%, 100% { transform: rotateY(-9deg) rotateX(2.5deg) translateY(0); }
+  50% { transform: rotateY(-7deg) rotateX(2deg) translateY(-8px); }
+}
+
+@keyframes coverAura {
+  0%, 100% { opacity: 0.75; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* -------------------------------------------------------------- open book */
+
+.main--book .page {
+  width: min(1420px, 100% - 32px);
+}
+
+.book-experience {
+  padding-top: 22px;
+  padding-bottom: 80px;
+}
+
+.book-stage {
+  position: relative;
+  perspective: 2600px;
+  perspective-origin: 50% 42%;
+}
+
+.book {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 14px;
+  border-radius: 30px;
+  border: 1px solid rgba(245, 200, 107, 0.32);
+  background:
+    radial-gradient(120% 140% at 50% -30%, rgba(245, 200, 107, 0.2), transparent 56%),
+    linear-gradient(150deg, #2c1633 0%, #170b26 46%, #2d1536 100%);
+  box-shadow:
+    0 54px 120px -48px #000,
+    0 0 0 6px rgba(12, 5, 22, 0.92),
+    0 0 0 7px rgba(245, 200, 107, 0.18),
+    inset 0 0 70px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 246, 233, 0.12);
+  transform-style: preserve-3d;
+}
+
+.book::before {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border-radius: 25px;
+  border: 1px solid rgba(245, 200, 107, 0.16);
+  pointer-events: none;
+  z-index: 7;
+}
+
+.book__spine {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  bottom: 14px;
+  width: 36px;
+  transform: translateX(-50%);
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.5) 24%,
+    rgba(245, 200, 107, 0.22) 48%,
+    rgba(0, 0, 0, 0.58) 66%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.book__page {
+  position: relative;
+  min-width: 0;
+  background-color: #1c1133;
+  background-image:
+    radial-gradient(120% 78% at 10% 0%, rgba(245, 200, 107, 0.11), transparent 56%),
+    radial-gradient(90% 70% at 94% 100%, rgba(168, 130, 255, 0.13), transparent 62%),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(2deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(155deg, #251641 0%, #180e2c 54%, #221334 100%);
+}
+
+.book__page--left {
+  border-radius: 20px 2px 2px 20px;
+  box-shadow: inset -28px 0 44px -34px #000, inset 0 0 80px rgba(0, 0, 0, 0.35);
+}
+
+.book__page--right {
+  border-radius: 2px 20px 20px 2px;
+  box-shadow: inset 28px 0 46px -36px #000, inset 0 0 80px rgba(0, 0, 0, 0.35);
+}
+
+.book-page__frame {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: clamp(18px, 2.3vw, 34px);
+}
+
+.book__page--left .book-page__frame {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+
+.book-corners {
+  position: absolute;
+  inset: 10px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.book-corners i {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 1px solid rgba(245, 200, 107, 0.42);
+}
+
+.book-corners i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; border-radius: 7px 0 0 0; }
+.book-corners i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; border-radius: 0 7px 0 0; }
+.book-corners i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; border-radius: 0 0 0 7px; }
+.book-corners i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; border-radius: 0 0 7px 0; }
+
+.book-page__kicker {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.book-page__heading {
+  margin: 0 0 4px;
+  font-size: clamp(1.4rem, 2.1vw, 1.8rem);
+  color: var(--ink);
+}
+
+.book-page__plate {
+  position: relative;
+  width: min(300px, 100%);
+  margin: 2px auto 0;
+  padding: 0;
+  border-radius: 14px;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ─── The sender's card, always on screen while they build it ─────────────── */
+.live-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.live-preview__label {
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.live-preview__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(250px, 100%);
+  padding: 14px 12px 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  box-shadow: 0 20px 40px -30px #000;
+}
+
+.live-preview__stage > .scene-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 16px;
+}
+
+.live-preview__stage-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+
+.live-preview .card-stage {
+  width: 100%;
+}
+
+.live-preview.is-expanded .live-preview__stage {
+  width: min(340px, 100%);
+}
+
+.live-preview__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+
+.live-preview__hint {
+  margin: 0;
+  text-align: center;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.music-library-link {
+  align-self: flex-start;
+  margin: 2px 0 12px;
+}
+
+.music-page .track-list--library {
+  max-height: none;
+}
+
+.music-page .bg-page__gallery {
+  gap: 14px;
+}
+
+.book-page__caption {
+  margin: 0;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.chapter-rail--book {
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0 0;
+  padding: 8px 2px 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 0;
+}
+
+.chapter-rail--book .chapter-dot {
+  width: 31px;
+  height: 31px;
+  font-size: 0.74rem;
+  background: rgba(10, 5, 24, 0.7);
+}
+
+/* Keep the active chapter visibly gold inside the book (the compact rail rule
+   above would otherwise win over the shared .is-current styling). */
+.chapter-rail--book .chapter-dot.is-current {
+  background: linear-gradient(140deg, #ffe6a8, var(--gold));
+  color: #2a1704;
+  border-color: #ffeec2;
+  box-shadow: 0 0 0 3px rgba(245, 200, 107, 0.18);
+}
+
+.chapter-rail--book .chapter-dot.is-done {
+  border-color: var(--line);
+  color: var(--gold);
+}
+
+.chapter-rail--book .chapter-rail__bar {
+  left: 2px;
+  right: 2px;
+  bottom: 0;
+}
+
+.book-page__guide {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(245, 200, 107, 0.16);
+}
+
+.book-page__guide-magi {
+  position: relative;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.book-page__magi {
+  filter: drop-shadow(0 12px 26px rgba(168, 130, 255, 0.4));
+  animation: bookMagiFloat 9.5s ease-in-out infinite;
+}
+
+@keyframes bookMagiFloat {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  32% { transform: translateY(-9px) rotate(2deg); }
+  55% { transform: translateY(-4px) rotate(-1deg); }
+  72% { transform: translateY(-8px) rotate(-8deg) scale(1.04); }
+  80% { transform: translateY(-2px) rotate(7deg) scale(1.02); }
+}
+
+.book-page__trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.book-page__trail i {
+  position: absolute;
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf5 0%, var(--gold) 58%, rgba(245, 200, 107, 0) 74%);
+  filter: drop-shadow(0 0 6px rgba(245, 200, 107, 0.8));
+  opacity: 0;
+  animation: magiTrail 5.2s ease-in-out infinite;
+}
+
+.book-page__trail i:nth-child(1) { left: 2%; bottom: 26%; animation-delay: 0.2s; }
+.book-page__trail i:nth-child(2) { left: 12%; bottom: 12%; animation-delay: 1.5s; width: 3px; height: 3px; }
+.book-page__trail i:nth-child(3) { left: 34%; bottom: 2%; animation-delay: 2.8s; }
+.book-page__trail i:nth-child(4) { left: 58%; top: 8%; animation-delay: 4.1s; width: 3px; height: 3px; }
+
+@keyframes magiTrail {
+  0%, 100% { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.6); }
+  30% { opacity: 0.9; }
+  70% { opacity: 0.15; transform: translate3d(-16px, -18px, 0) scale(1.1); }
+}
+
+.book-page__quote {
+  margin: 0 0 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+.book-page__folio {
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.3em;
+  color: rgba(245, 200, 107, 0.7);
+}
+
+.book .storybook__top {
+  align-items: flex-start;
+  margin-bottom: 12px;
+  gap: 12px 18px;
+}
+
+.book .storybook__title {
+  font-size: clamp(1.7rem, 2.8vw, 2.5rem);
+}
+
+.book .storybook__top-actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 14px;
+}
+
+.book-progress {
+  display: block;
+  width: min(260px, 100%);
+  height: 3px;
+  margin-top: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.09);
+  overflow: hidden;
+}
+
+.book-progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--gold), var(--rose));
+  transition: width 0.5s var(--ease);
+}
+
+.book-chapter__magi {
+  position: relative;
+  /* MAGI drifts in as the turning page settles, welcoming the new chapter. */
+  animation: magiArrive 0.8s var(--ease) 0.5s both;
+}
+
+.book .storybook__title {
+  scroll-margin-top: 96px;
+}
+
+.book .storybook__title:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+.book-chapter__magi .magi-line {
+  margin-bottom: 18px;
+}
+
+/* Transform only: MAGI's guidance is never hidden if animations are paused. */
+@keyframes magiArrive {
+  0% { transform: translate3d(-18px, -14px, 0) scale(0.94); }
+  100% { transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.book .chapter {
+  animation: none;
+}
+
+/* ------------------------------------------------------------- page turning */
+
+.book__turn {
+  position: absolute;
+  inset: 14px;
+  z-index: 9;
+  pointer-events: none;
+  transform-style: preserve-3d;
+}
+
+.book__leaf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  width: calc(50% - 1px);
+  height: 100%;
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  border-radius: 2px 20px 20px 2px;
+  /* The leaf itself is opaque paper, so the turned page always covers the left
+     page even where a browser culls a backface. */
+  background-color: #1c1133;
+  background-image:
+    radial-gradient(120% 78% at 10% 0%, rgba(245, 200, 107, 0.11), transparent 56%),
+    radial-gradient(90% 70% at 94% 100%, rgba(168, 130, 255, 0.13), transparent 62%),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+    linear-gradient(155deg, #251641 0%, #180e2c 54%, #221334 100%);
+  box-shadow: 0 34px 70px -34px rgba(0, 0, 0, 0.95);
+  animation: bookLeafTurn 0.98s cubic-bezier(0.36, 0.02, 0.2, 1) forwards;
+  will-change: transform;
+}
+
+.book__leaf-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  backface-visibility: hidden;
+  border-radius: 2px 20px 20px 2px;
+  background-color: #1c1133;
+  background-image:
+    radial-gradient(120% 78% at 10% 0%, rgba(245, 200, 107, 0.12), transparent 56%),
+    radial-gradient(90% 70% at 94% 100%, rgba(168, 130, 255, 0.13), transparent 62%),
+    repeating-linear-gradient(92deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 4px),
+    linear-gradient(155deg, #261742 0%, #180e2c 54%, #221334 100%);
+  box-shadow: inset 28px 0 46px -36px #000;
+}
+
+.book__leaf-face--front {
+  /* An explicit 3D plane plus a crossfade keeps the old text from being seen
+     mirrored once the leaf passes 90°. */
+  transform: rotateY(0deg);
+  animation: leafFrontOut 0.98s linear forwards;
+  padding: clamp(18px, 2.3vw, 34px);
+  box-shadow:
+    inset 28px 0 46px -36px #000,
+    24px 24px 60px -34px rgba(0, 0, 0, 0.9);
+}
+
+.book__leaf-face--front::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.45), transparent);
+  pointer-events: none;
+}
+
+.book__leaf-face--front::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 38%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07) 58%, rgba(255, 217, 154, 0.2));
+  pointer-events: none;
+}
+
+.book__leaf-face--back {
+  transform: rotateY(180deg);
+  animation: leafBackIn 0.98s linear forwards;
+  background-color: #1c1133;
+  border-radius: 20px 2px 2px 20px;
+  background-image:
+    radial-gradient(100% 80% at 90% 0%, rgba(245, 200, 107, 0.1), transparent 58%),
+    linear-gradient(215deg, #251641 0%, #170d2b 60%, #1f1233 100%);
+  box-shadow: inset -28px 0 44px -34px #000;
+}
+
+.book__leaf-page {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.book__leaf-page h2 {
+  margin: 0;
+  max-width: 20ch;
+  font-size: clamp(1.35rem, 2.3vw, 2rem);
+  background: linear-gradient(115deg, #fff7e6, var(--gold) 62%, #ffd9a0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.book__leaf-step {
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.book__leaf-ornament {
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--gold);
+  filter: drop-shadow(0 0 14px rgba(245, 200, 107, 0.65));
+}
+
+.book__leaf-rule {
+  color: rgba(245, 200, 107, 0.6);
+  letter-spacing: 0.4em;
+}
+
+.book__leaf-lines {
+  width: min(250px, 72%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0.4;
+}
+
+.book__leaf-lines i {
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, rgba(245, 200, 107, 0.55), rgba(255, 255, 255, 0.05));
+}
+
+.book__leaf-lines i:nth-child(2) { width: 88%; }
+.book__leaf-lines i:nth-child(3) { width: 96%; }
+.book__leaf-lines i:nth-child(4) { width: 72%; }
+.book__leaf-lines i:nth-child(5) { width: 84%; }
+
+.book__leaf-folio {
+  position: absolute;
+  right: 4px;
+  bottom: 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: rgba(245, 200, 107, 0.6);
+}
+
+.book__leaf-page--back {
+  align-items: center;
+  justify-content: center;
+}
+
+.book__leaf-watermark {
+  font-size: clamp(3rem, 7vw, 5rem);
+  color: rgba(245, 200, 107, 0.14);
+  filter: drop-shadow(0 0 30px rgba(245, 200, 107, 0.2));
+}
+
+.book__turn-shade {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  width: calc(50% - 1px);
+  border-radius: 2px 20px 20px 2px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2) 56%, transparent);
+  animation: bookTurnShade 0.98s ease-out forwards;
+}
+
+@keyframes leafFrontOut {
+  0%, 44% { opacity: 1; }
+  53%, 100% { opacity: 0; }
+}
+
+@keyframes leafBackIn {
+  0%, 44% { opacity: 0; }
+  53%, 100% { opacity: 1; }
+}
+
+@keyframes bookLeafTurn {
+  0% { transform: rotateY(0deg) translateZ(0); opacity: 1; }
+  12% { transform: rotateY(-14deg) translateZ(10px); }
+  50% { transform: rotateY(-97deg) translateZ(28px); }
+  86% { transform: rotateY(-166deg) translateZ(9px); opacity: 1; }
+  100% { transform: rotateY(-179deg) translateZ(0); opacity: 0; }
+}
+
+@keyframes bookTurnShade {
+  0% { opacity: 0; }
+  22% { opacity: 0.9; }
+  100% { opacity: 0; }
+}
+
+/* ----------------------------------------------------------------- pixie dust */
+
+.book__dust {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.book__dust i {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffdf5 0%, var(--gold) 52%, rgba(245, 200, 107, 0) 72%);
+  filter: drop-shadow(0 0 6px rgba(245, 200, 107, 0.85));
+  opacity: 0;
+  animation-name: pixieTrail;
+  animation-timing-function: ease-out;
+  animation-fill-mode: both;
+}
+
+@keyframes pixieTrail {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.2); }
+  18% { opacity: 1; }
+  70% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate3d(var(--dx, -160px), var(--dy, -30px), 0) scale(1.35); }
+}
+
+/* --------------------------------------------------------------- celebration */
+
+/* A tiny congratulation tag on MAGI's shoulder: celebratory, never covering a
+   control or a form field, and gone after a couple of seconds. */
+.book-chapter__cheer {
+  position: absolute;
+  z-index: 3;
+  top: -41px;
+  right: 0;
+  max-width: 62%;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 200, 107, 0.55);
+  background: linear-gradient(140deg, rgba(48, 28, 78, 0.98), rgba(24, 13, 44, 0.98));
+  color: var(--gold);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 8px 20px -10px #000, 0 0 18px rgba(245, 200, 107, 0.18);
+  pointer-events: none;
+  animation: celebrateIn 0.45s var(--ease) both;
+}
+
+@keyframes celebrateIn {
+  0% { transform: translateY(6px) scale(0.92); }
+  100% { transform: none; }
+}
+
+/* ---------------------------------------------------- book responsive layout */
+
+@media (max-width: 1100px) {
+  .main--book .page {
+    width: min(880px, 100% - 24px);
+  }
+
+  /* Tablets and landscape phones: let the nav take a second line instead of
+     hiding its last links in an invisible horizontal scroller. */
+  .topbar__nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    justify-content: flex-end;
+    row-gap: 2px;
+  }
+
+  .navlink {
+    padding: 8px 10px;
+    font-size: 0.82rem;
+  }
+
+  .book {
+    grid-template-columns: 1fr;
+    padding: 12px;
+    border-radius: 26px;
+  }
+
+  /* With the preview stacked above the editor the book is taller than the
+     screen, so the nav is pinned to the viewport instead of waiting below the
+     fold. Content reserves room for it and the preview stays above it. */
+  .chapter-nav {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    margin: 0;
+    border-radius: 16px;
+  }
+
+  .book-experience {
+    padding-bottom: 122px;
+  }
+
+  .book__spine {
+    display: none;
+  }
+
+  /* The preview page stays: on a phone or tablet it becomes a compact card at
+     the top of the book, and the editing page follows underneath. */
+  .book__page--left {
+    display: block;
+    border-radius: 18px 18px 4px 4px;
+    box-shadow: inset 0 -18px 28px -26px #000;
+  }
+
+  .book__page--left .book-page__frame {
+    gap: 8px;
+    padding: 12px 12px 10px;
+  }
+
+  .book__page--left .book-page__kicker,
+  .book__page--left .book-page__heading,
+  .book-page__guide {
+    display: none;
+  }
+
+  .book-page__plate {
+    width: min(230px, 60vw);
+  }
+
+  .live-preview__stage {
+    width: min(190px, 56vw);
+    padding: 10px 8px;
+  }
+
+  .live-preview.is-expanded .live-preview__stage {
+    width: min(300px, 82vw);
+  }
+
+  .live-preview__hint {
+    display: none;
+  }
+
+  .book-page__caption {
+    font-size: 0.78rem;
+  }
+
+  .book__page--right {
+    border-radius: 4px 4px 18px 18px;
+    box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.35);
+  }
+
+  .book__turn {
+    inset: 12px;
+  }
+
+  .book__leaf {
+    width: 100%;
+  }
+
+  .book__leaf-face,
+  .book__turn-shade {
+    border-radius: 18px;
+    width: 100%;
+  }
+
+  .book-page__frame {
+    padding: clamp(16px, 3.4vw, 26px);
+  }
+}
+
+@media (max-width: 900px) {
+  .fairy-gate__scene {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    justify-items: center;
+    width: min(560px, 100%);
+  }
+
+  .fairy-gate {
+    justify-content: flex-start;
+    padding-top: 22px;
+  }
+
+  .fairy-cover {
+    order: 1;
+    gap: 12px;
+  }
+
+  .fairy-gate__panel {
+    order: 2;
+    width: 100%;
+  }
+
+  .fairy-cover__book {
+    width: min(250px, 62vw);
+  }
+
+  .fairy-cover__magi {
+    width: 86px;
+    right: -8px;
+    bottom: 8px;
+  }
+
+  .fairy-cover__note {
+    display: none;
+  }
+
+  /* On small screens the identity chip keeps its crown but loses the stray
+     pencil glyph that made it look broken. */
+  .royal-chip__name,
+  .royal-chip__edit {
+    display: none;
+  }
+
+  .royal-chip {
+    padding: 8px 11px;
+  }
+}
+
+/* Short landscape screens get a clean full-width nav row instead of a lone
+   wrapped "Alerts" link beside the brand. */
+@media (max-height: 520px) and (min-width: 561px) {
+  .topbar__inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .topbar__nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    justify-content: center;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+  }
+}
+
+@media (max-width: 560px) {
+  .book-experience {
+    padding-top: 12px;
+  }
+
+  .main--book .page {
+    width: calc(100% - 14px);
+  }
+
+  .book {
+    padding: 8px;
+    border-radius: 20px;
+    box-shadow:
+      0 34px 70px -40px #000,
+      0 0 0 4px rgba(12, 5, 22, 0.92),
+      0 0 0 5px rgba(245, 200, 107, 0.16),
+      inset 0 0 50px rgba(0, 0, 0, 0.7);
+  }
+
+  .book-page__frame {
+    padding: 14px 12px 18px;
+  }
+
+  .book-corners {
+    inset: 7px;
+  }
+
+  .book-corners i {
+    width: 16px;
+    height: 16px;
+  }
+
+  .book .storybook__top {
+    gap: 10px;
+  }
+
+  /* The navigation bar keeps Back and Continue on one thumb-reachable row at
+     the bottom of the screen. */
+  .chapter-nav {
+    left: 8px;
+    right: 8px;
+    bottom: max(6px, env(safe-area-inset-bottom));
+    gap: 8px;
+    margin: 0;
+    padding: 9px;
+    border-radius: 14px;
+  }
+
+  .chapter-nav__step {
+    display: none;
+  }
+
+  .chapter-nav .button {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 10px;
+    font-size: 0.86rem;
+    min-height: 46px;
+  }
+
+  .book .storybook__title {
+    font-size: clamp(1.55rem, 8vw, 2rem);
+  }
+
+  .book .storybook__top-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .book-chapter__magi .magi-line {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .book-chapter__magi .magi-line__bubble {
+    font-size: 0.98rem;
+    padding: 12px 14px;
+  }
+
+  .book__turn {
+    inset: 8px;
+  }
+
+  .book__leaf-face--front {
+    padding: 14px;
+  }
+
+  .book-chapter__cheer {
+    top: -39px;
+    padding: 3px 9px;
+    font-size: 0.6rem;
+  }
+
+  /* The five nav links fit one 390px row at this size; narrower phones wrap
+     instead of hiding Alerts off the edge of a scroll container. */
+  .topbar__nav {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 2px;
+  }
+
+  .navlink {
+    padding: 8px 9px;
+    font-size: 0.8rem;
+  }
+
+  .fairy-gate {
+    padding: 18px 12px;
+  }
+
+  .fairy-gate__panel {
+    padding: 20px 16px 26px;
+    border-radius: 22px;
+  }
+
+  .fairy-cover__book {
+    width: min(220px, 64vw);
+  }
+
+  .fairy-cover__title {
+    font-size: 1.75rem;
+  }
+
+  .fairy-gate__magi {
+    width: 86px;
+  }
+}
+
+/* Book rows must never show a native scrollbar under the filters. */
+.filter-row {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.filter-row::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 380px) {
+  .navlink {
+    padding: 7px 7px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book__leaf,
+  .book__turn-shade,
+  .book__dust i,
+  .book-chapter__magi,
+  .book-chapter__cheer {
+    animation: none !important;
+  }
+
+  .book__turn {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------- readability */
+
+/* The storybook's chapter labels were the smallest type in the app; they are
+   lifted so a chapter can be read at arm's length on a phone. */
+.book-page__kicker,
+.book__leaf-step {
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+}
+
+.book-page__folio,
+.book__leaf-folio {
+  font-size: 0.76rem;
+  letter-spacing: 0.2em;
+  color: rgba(245, 200, 107, 0.85);
+}
+
+.book-chapter__cheer {
+  font-size: 0.7rem;
+}
+
+.book-page__caption {
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.book-page__quote {
+  font-size: 1.04rem;
+  line-height: 1.6;
+}
